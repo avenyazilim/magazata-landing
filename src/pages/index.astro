@@ -4,124 +4,128 @@ import Header from "../components/Header/Header.astro";
 
 export const prerender = true;
 
-const metrics = [
-  { label: "Stores live", value: "480+" },
-  { label: "SKUs tracked", value: "12M" },
-  { label: "Sync accuracy", value: "99.98%" },
-];
+const trustLogos = ["ModaPlus", "GridMart", "NovaWear", "UrbanSupply", "Loop Commerce", "Northlane"];
 
-const features = [
+const featureBlocks = [
   {
-    title: "Realtime stock sync",
-    copy: "Channel inventory stays aligned across stores, warehouses, and marketplaces with second-by-second updates.",
-    tag: "Sync",
+    tag: "Guided actions",
+    title: "In-app tours for stock tasks",
+    copy: "Contextual nudges for receiving, transfers, and cycle counts that guide teams to complete the next best action.",
   },
   {
-    title: "Purchase orders & receiving",
-    copy: "Automate reorder points, route to the right dock, and close the loop with receiving and QC in one place.",
-    tag: "Ops",
+    tag: "Personalized",
+    title: "Segmented playbooks",
+    copy: "Target warehouse leads, store associates, and planners with experiences tailored to their roles and locations.",
   },
   {
-    title: "Multi-location routing",
-    copy: "Bin-level visibility, transfers with guardrails, and fulfillment rules that keep your best sellers in stock.",
-    tag: "Logistics",
-  },
-  {
-    title: "Alerts that matter",
-    copy: "Low stock, aging stock, and SLA breaches delivered to the right teams with clear actions.",
-    tag: "Signals",
-  },
-  {
-    title: "Analytics that sell",
-    copy: "Margin-aware insights: attach cost, sell-through, lead time, and seasonality to every SKU.",
-    tag: "Insights",
-  },
-  {
-    title: "Roles & audit",
-    copy: "Granular permissions, approvals, and a clear audit trail on every adjustment and transfer.",
-    tag: "Control",
+    tag: "No code",
+    title: "Launch without engineers",
+    copy: "Publish announcements, tooltips, and checklists for new SOPs without waiting on a release cycle.",
   },
 ];
 
-const previews = [
+const journeys = [
   {
-    badge: "Overview",
-    title: "Command center",
-    copy: "Single view of stock health by store, channel, and category with alerts and trends.",
+    title: "Adoption journeys",
+    copy: "Activate new sites with step-by-step guides for receiving, bin mapping, and channel sync.",
+    badge: "Onboarding",
   },
   {
-    badge: "Execution",
-    title: "Inbound & transfers",
-    copy: "Plan replenishment windows, assign to teams, and confirm on handhelds without spreadsheets.",
+    title: "Proactive alerts",
+    copy: "Push low-stock, aging stock, and SLA warnings into the exact workflow where teams act.",
+    badge: "Signals",
   },
   {
-    badge: "Performance",
-    title: "Demand signals",
-    copy: "Forecast with sales velocity, lead time, and seasonality baked in—spot risk before it hits shelves.",
+    title: "Feedback loops",
+    copy: "Capture feedback on flows, close the loop, and iterate messaging without code.",
+    badge: "Insights",
   },
+];
+
+const useCases = [
+  {
+    title: "Roll out new stores",
+    bullets: ["Visual walkthroughs for opening tasks", "Checklists for receiving and labeling", "Live health on what’s blocked"],
+  },
+  {
+    title: "Launch new channels",
+    bullets: ["Guide catalog sync and bundling", "Prevent oversells with proactive holds", "Monitor the first 72 hours"],
+  },
+  {
+    title: "Keep teams aligned",
+    bullets: ["Announce SOP updates in-app", "Role-based permissions and audit", "Track completion and adoption"],
+  },
+];
+
+const stats = [
+  { value: "+19%", label: "Faster location activation" },
+  { value: "92%", label: "Task completion without tickets" },
+  { value: "4.6/5", label: "User satisfaction on flows" },
 ];
 
 const faqs = [
   {
-    q: "How do you deploy to our WHM server?",
-    a: "Astro builds to static HTML/JS/CSS in /dist. We push that folder via SFTP/rsync into your WHM account (usually public_html or a subdirectory). No server runtime is required.",
+    q: "Can we host it on our WHM server?",
+    a: "Yes. The site ships as static HTML/CSS/JS. Deploy the /dist folder via SFTP/rsync to your WHM account—no runtime required.",
   },
   {
-    q: "Does this handle client-side routing?",
-    a: "This landing is fully static. If we add SPA-style routes later, we will include an .htaccess rewrite to index.html for WHM. Today, every page renders to plain HTML.",
+    q: "Do we need engineers to change copy or flows?",
+    a: "No. Content and layouts are managed in Astro/Tailwind. For in-app experiences, we design modular components you can iterate without code.",
   },
   {
-    q: "Can we embed product demos or forms?",
-    a: "Yes. Astro supports islands, so we can drop in React/Svelte widgets only where needed—like a demo scheduler or chat—without shipping JS to the rest of the page.",
+    q: "Will it stay fast?",
+    a: "Astro ships minimal JavaScript. Assets are optimized and images lazy-load to stay performant across devices.",
   },
   {
-    q: "How do we track performance and SEO?",
-    a: "Astro ships minimal JS, making it Lighthouse-friendly. We can add meta tags, OG/Twitter cards, a sitemap, and analytics like Plausible or Matomo without touching the runtime.",
+    q: "What about analytics and SEO?",
+    a: "We set Open Graph/Twitter tags, sitemaps, and can plug in privacy-friendly analytics like Plausible or Matomo.",
   },
 ];
 ---
 
 <Layout
-  title="Magazatakip | Unified inventory tracking for retail and ecommerce"
-  description="Keep every SKU in sync across stores, warehouses, and online channels with realtime alerts, purchase orders, and analytics."
+  title="Magazatakip | Guide every store to perfect inventory"
+  description="Product-led inventory adoption: guide teams through receiving, sync, and replenishment with in-app journeys, alerts, and analytics."
 >
   <div id="top" class="relative overflow-hidden">
     <Header />
-    <div class="absolute inset-x-0 -top-64 h-[420px] bg-gradient-to-br from-primary/20 via-primary/5 to-transparent blur-3xl"></div>
-    <div class="absolute inset-x-0 top-20 h-[220px] bg-gradient-to-r from-white via-white/40 to-white/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute inset-x-0 -top-40 h-[460px] bg-gradient-to-br from-[#7c3aed]/30 via-[#f43f5e]/18 to-transparent blur-3xl"></div>
+      <div class="absolute right-0 top-32 h-[360px] w-[360px] rounded-full bg-gradient-to-br from-[#f59e0b]/35 via-[#f43f5e]/14 to-transparent blur-3xl"></div>
+      <div class="absolute left-10 top-20 h-56 w-56 rounded-full glow-primary"></div>
+    </div>
 
     <main class="relative z-10">
       <section class="mx-auto max-w-6xl px-6 pb-16 pt-28 lg:pb-20 lg:pt-32">
-        <div class="grid items-center gap-10 lg:grid-cols-[1.05fr,0.95fr]">
-          <div class="space-y-7">
-            <div class="pill bg-white/90 text-primary">
-              Built for omnichannel retail • Fast to deploy on WHM
+        <div class="grid items-center gap-12 lg:grid-cols-[1.05fr,0.95fr]">
+          <div class="space-y-8">
+            <div class="inline-flex items-center gap-3 rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-primary shadow-[0_12px_40px_-24px_rgba(124,58,237,0.6)] backdrop-blur">
+              Product-led inventory adoption
+              <span class="rounded-full bg-[#f59e0b]/15 px-3 py-1 text-xs font-semibold text-[#f59e0b]">New</span>
             </div>
             <div class="space-y-4">
               <h1 class="font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-                Track every SKU. See risk early. Keep shelves ready.
+                Guide every store to perfect inventory with in-app journeys.
               </h1>
               <p class="max-w-xl text-lg text-muted">
-                Magazatakip keeps inventory, purchase orders, and alerts in one pane so retail and ecommerce teams react in minutes, not hours.
+                Magazatakip blends inventory accuracy with product tours, checklists, and alerts—so teams adopt the right workflows fast and keep shelves ready.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
               <button class="btn btn-primary">
-                Start a guided demo
+                See it live
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
               </button>
-              <button class="btn btn-ghost">
-                Download overview
-              </button>
-              <div class="flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-muted shadow-inner shadow-primary/5">
+              <button class="btn btn-ghost">Download rollout plan</button>
+              <div class="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-muted shadow-inner shadow-primary/5">
                 <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                Live sync status: green
+                Realtime sync: healthy
               </div>
             </div>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {metrics.map((item) => (
+              {stats.map((item) => (
                 <div class="surface px-5 py-4 shadow-none">
                   <p class="text-2xl font-semibold text-ink">{item.value}</p>
                   <p class="text-sm font-semibold uppercase tracking-wide text-muted">{item.label}</p>
@@ -134,79 +138,48 @@ const faqs = [
             <div class="absolute -left-12 -top-10 h-52 w-52 rounded-full glow-primary"></div>
             <div class="absolute -right-8 top-16 h-60 w-60 rounded-full glow-accent"></div>
             <div class="relative space-y-4">
-              <div class="surface card-bleed overflow-hidden shadow-[var(--shadow-strong)]">
+              <div class="surface overflow-hidden shadow-[var(--shadow-strong)]">
                 <div class="flex items-center justify-between border-b border-border/70 px-6 py-4">
-                  <div class="flex items-center gap-3">
-                    <span class="h-10 w-10 rounded-2xl bg-primary/10 text-center text-sm font-semibold leading-10 text-primary">HQ</span>
-                    <div>
-                      <p class="text-sm font-semibold text-muted">Realtime inventory</p>
-                      <p class="text-base font-semibold text-ink">Flagship Store · Aisle 4</p>
-                    </div>
+                  <div>
+                    <p class="text-sm font-semibold text-muted">Guided playbook</p>
+                    <p class="text-base font-semibold text-ink">New store activation</p>
                   </div>
-                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">Healthy</span>
+                  <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Live</span>
                 </div>
-                <div class="grid gap-5 p-6 sm:grid-cols-2">
-                  <div class="space-y-3">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Top movers</p>
-                    <div class="space-y-3">
-                      <div class="flex items-center justify-between rounded-2xl border border-border/70 bg-white/60 px-3 py-2.5">
-                        <div>
-                          <p class="text-sm font-semibold text-ink">SKU 2483 · Denim</p>
-                          <p class="text-xs text-muted">Lead time 6d</p>
-                        </div>
-                        <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">+18%</span>
-                      </div>
-                      <div class="flex items-center justify-between rounded-2xl border border-border/70 bg-white/60 px-3 py-2.5">
-                        <div>
-                          <p class="text-sm font-semibold text-ink">SKU 9102 · Sneakers</p>
-                          <p class="text-xs text-muted">Lead time 4d</p>
-                        </div>
-                        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">Watch</span>
-                      </div>
+                <div class="space-y-3 p-6">
+                  <div class="flex items-center justify-between rounded-2xl border border-border/80 bg-white/70 px-4 py-3">
+                    <div>
+                      <p class="text-sm font-semibold text-ink">Receiving & labeling</p>
+                      <p class="text-xs text-muted">Complete 3 of 4 steps</p>
                     </div>
+                    <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">75%</span>
                   </div>
-                  <div class="space-y-3">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Low stock alerts</p>
-                    <div class="space-y-2">
-                      <div class="flex items-center justify-between rounded-2xl border border-border/70 bg-white/70 px-3 py-2.5">
-                        <div class="flex items-center gap-3">
-                          <span class="h-9 w-9 rounded-2xl bg-primary/10 text-center text-sm font-semibold leading-9 text-primary">PO</span>
-                          <div>
-                            <p class="text-sm font-semibold text-ink">Create purchase order</p>
-                            <p class="text-xs text-muted">8 SKUs under threshold</p>
-                          </div>
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 12h14m-6-6 6 6-6 6" />
-                        </svg>
-                      </div>
-                      <div class="flex items-center justify-between rounded-2xl border border-border/70 bg-white/70 px-3 py-2.5">
-                        <div class="flex items-center gap-3">
-                          <span class="h-9 w-9 rounded-2xl bg-emerald-100 text-center text-sm font-semibold leading-9 text-emerald-700">OK</span>
-                          <div>
-                            <p class="text-sm font-semibold text-ink">Transfers cleared</p>
-                            <p class="text-xs text-muted">3 pallets to Warehouse B</p>
-                          </div>
-                        </div>
-                        <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">In route</span>
-                      </div>
+                  <div class="flex items-center justify-between rounded-2xl border border-border/80 bg-white/70 px-4 py-3">
+                    <div>
+                      <p class="text-sm font-semibold text-ink">Channel sync</p>
+                      <p class="text-xs text-muted">Ready to publish</p>
                     </div>
+                    <span class="rounded-full bg-[#f59e0b]/15 px-3 py-1 text-xs font-semibold text-[#b45309]">Review</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-2xl border border-border/80 bg-white/70 px-4 py-3">
+                    <div>
+                      <p class="text-sm font-semibold text-ink">Safety stock alerts</p>
+                      <p class="text-xs text-muted">Store teams subscribed</p>
+                    </div>
+                    <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Active</span>
                   </div>
                 </div>
               </div>
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="surface px-5 py-4">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-muted">Fill rate</p>
-                  <p class="text-3xl font-semibold text-ink">98.4%</p>
-                  <div class="mt-3 h-2 rounded-full bg-border/60">
-                    <div class="h-full w-[78%] rounded-full bg-primary"></div>
-                  </div>
-                  <p class="mt-2 text-xs text-muted">+4.2% week over week</p>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-muted">Adoption score</p>
+                  <p class="text-3xl font-semibold text-ink">94%</p>
+                  <p class="mt-2 text-xs text-muted">Teams completed checklists</p>
                 </div>
                 <div class="surface px-5 py-4">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-muted">Stockouts avoided</p>
-                  <p class="text-3xl font-semibold text-ink">124</p>
-                  <p class="mt-2 text-xs text-muted">Automated reroutes and fast POs</p>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-muted">Tickets avoided</p>
+                  <p class="text-3xl font-semibold text-ink">218</p>
+                  <p class="mt-2 text-xs text-muted">Self-serve playbooks last 30 days</p>
                 </div>
               </div>
             </div>
@@ -217,13 +190,13 @@ const faqs = [
       <section class="border-y border-border/70 bg-white/80">
         <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 lg:flex-row lg:items-center lg:justify-between">
           <div class="space-y-2">
-            <p class="text-sm font-semibold uppercase tracking-wide text-muted">Trusted by teams who cannot miss a sale</p>
-            <p class="text-lg font-semibold text-ink">Built for retail ops, ecommerce, and warehouse leads.</p>
+            <p class="text-sm font-semibold uppercase tracking-wide text-muted">Trusted by teams that can't miss a sale</p>
+            <p class="text-lg font-semibold text-ink">Retail ops, ecommerce, and warehouse leads choose Magazatakip.</p>
           </div>
           <div class="grid grid-cols-2 gap-3 text-sm font-semibold text-muted sm:grid-cols-3">
-            <div class="rounded-2xl border border-border/70 bg-white/70 px-4 py-3">Multi-store retail</div>
-            <div class="rounded-2xl border border-border/70 bg-white/70 px-4 py-3">3PL + brands</div>
-            <div class="rounded-2xl border border-border/70 bg-white/70 px-4 py-3">Marketplace sellers</div>
+            {trustLogos.map((logo) => (
+              <div class="rounded-2xl border border-border/70 bg-white/70 px-4 py-3 text-center">{logo}</div>
+            ))}
           </div>
         </div>
       </section>
@@ -231,10 +204,10 @@ const faqs = [
       <section id="features" class="mx-auto max-w-6xl px-6 py-16 lg:py-24">
         <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="pill bg-primary/10 text-primary">Product pillars</p>
-            <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">The fast path to healthy inventory</h2>
+            <p class="pill bg-primary/10 text-primary">Experience-first</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">Inventory control meets product tours</h2>
             <p class="mt-2 max-w-3xl text-lg text-muted">
-              Replace spreadsheets, brittle sync jobs, and alert overload with one place to run inventory, purchasing, and fulfillment.
+              Launch guided flows, checklists, and announcements inside Magazatakip so teams adopt faster and stay consistent.
             </p>
           </div>
           <a class="btn btn-ghost" href="#contact">
@@ -245,7 +218,7 @@ const faqs = [
           </a>
         </div>
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
+          {featureBlocks.map((feature) => (
             <div class="surface h-full px-5 py-6 transition hover:-translate-y-1 hover:shadow-[var(--shadow-strong)]">
               <div class="mb-4 inline-flex items-center gap-2 rounded-2xl bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                 {feature.tag}
@@ -253,7 +226,7 @@ const faqs = [
               <h3 class="font-display text-xl font-semibold text-ink">{feature.title}</h3>
               <p class="mt-3 text-base text-muted">{feature.copy}</p>
               <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                See how it works
+                View example
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
@@ -263,49 +236,38 @@ const faqs = [
         </div>
       </section>
 
-      <section id="previews" class="mx-auto max-w-6xl px-6 pb-16 lg:pb-24">
-        <div class="mb-10 flex flex-col gap-3">
-          <p class="pill bg-primary/10 text-primary">Workflows</p>
-          <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">See the signal and act</h2>
-          <p class="max-w-3xl text-lg text-muted">
-            Purpose-built views for operators, planners, and finance so every team moves with the same numbers.
-          </p>
+      <section class="mx-auto max-w-6xl px-6 pb-16 lg:pb-24">
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="pill bg-primary/10 text-primary">Playbooks</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">Design journeys once. Reuse everywhere.</h2>
+            <p class="mt-2 max-w-3xl text-lg text-muted">
+              Ship onboarding, alerts, and change announcements as modular steps you can clone across stores, channels, and teams.
+            </p>
+          </div>
+          <button class="btn btn-ghost">See playbook gallery</button>
         </div>
         <div class="grid gap-6 lg:grid-cols-3">
-          {previews.map((view) => (
+          {journeys.map((journey) => (
             <div class="surface card-bleed relative h-full overflow-hidden px-5 py-6 transition hover:-translate-y-1 hover:shadow-[var(--shadow-strong)]">
               <div class="flex items-center justify-between">
-                <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{view.badge}</span>
-                <span class="text-xs font-semibold uppercase tracking-wide text-muted">Live</span>
+                <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{journey.badge}</span>
+                <span class="text-xs font-semibold uppercase tracking-wide text-muted">Reusable</span>
               </div>
-              <h3 class="mt-3 font-display text-xl font-semibold text-ink">{view.title}</h3>
-              <p class="mt-2 text-base text-muted">{view.copy}</p>
-              <div class="mt-6 space-y-3 rounded-2xl border border-border/70 bg-white/80 p-4">
+              <h3 class="mt-3 font-display text-xl font-semibold text-ink">{journey.title}</h3>
+              <p class="mt-2 text-base text-muted">{journey.copy}</p>
+              <div class="mt-6 space-y-2 rounded-2xl border border-border/70 bg-white/80 p-4">
                 <div class="flex items-center justify-between text-sm font-semibold text-ink">
-                  <span>Health</span>
-                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">On track</span>
+                  <span>Checklist</span>
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">Done</span>
                 </div>
-                <div class="space-y-2">
-                  <div class="h-2.5 w-full rounded-full bg-border/70">
-                    <div class="h-full w-[78%] rounded-full bg-primary"></div>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2 text-xs text-muted">
-                    <span>Stores</span>
-                    <span class="text-center">Warehouses</span>
-                    <span class="text-right">Channels</span>
-                  </div>
+                <div class="flex items-center justify-between text-sm font-semibold text-ink">
+                  <span>Tooltip</span>
+                  <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Active</span>
                 </div>
-              </div>
-              <div class="mt-4 grid gap-2 sm:grid-cols-2">
-                <div class="rounded-2xl border border-border/70 bg-white/80 px-3 py-3">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-muted">Exceptions</p>
-                  <p class="mt-1 text-lg font-semibold text-ink">14</p>
-                  <p class="text-xs text-muted">Auto-rerouting enabled</p>
-                </div>
-                <div class="rounded-2xl border border-border/70 bg-white/80 px-3 py-3">
-                  <p class="text-xs font-semibold uppercase tracking-wide text-muted">Inbound</p>
-                  <p class="mt-1 text-lg font-semibold text-ink">26</p>
-                  <p class="text-xs text-muted">Arriving this week</p>
+                <div class="flex items-center justify-between text-sm font-semibold text-ink">
+                  <span>Survey</span>
+                  <span class="rounded-full bg-[#f59e0b]/15 px-3 py-1 text-xs font-semibold text-[#b45309]">Pending</span>
                 </div>
               </div>
             </div>
@@ -317,17 +279,62 @@ const faqs = [
         <div class="surface relative overflow-hidden px-6 py-8 lg:px-10 lg:py-10">
           <div class="absolute -left-16 -top-20 h-40 w-40 rounded-full glow-primary"></div>
           <div class="absolute -right-14 bottom-0 h-44 w-44 rounded-full glow-accent"></div>
-          <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="grid gap-10 lg:grid-cols-[1.2fr,0.8fr] lg:items-center">
             <div class="space-y-3">
-              <p class="pill bg-primary/10 text-primary">Ready to ship</p>
-              <h3 class="font-display text-3xl font-semibold text-ink">Deploy to your WHM server without friction</h3>
-              <p class="text-lg text-muted max-w-3xl">
-                We keep it simple: static Astro build, Tailwind styling, and assets optimized. Push to WHM via SFTP/rsync and go live.
-              </p>
+              <p class="pill bg-primary/10 text-primary">Use cases</p>
+              <h3 class="font-display text-3xl font-semibold text-ink">From new stores to new channels, faster.</h3>
+              <p class="text-lg text-muted">Every rollout, SOP change, and catalog launch comes with ready-to-ship guidance built into Magazatakip.</p>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <button class="btn btn-primary">Book a demo</button>
-              <button class="btn btn-ghost">See deployment steps</button>
+            <div class="space-y-4">
+              {useCases.map((useCase) => (
+                <div class="rounded-3xl border border-border/80 bg-white/80 p-5 shadow-[var(--shadow-soft)] backdrop-blur-sm">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="font-display text-lg font-semibold text-ink">{useCase.title}</p>
+                      <ul class="mt-3 space-y-2 text-sm text-muted">
+                        {useCase.bullets.map((bullet) => (
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-primary"></span>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Playbook</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-6 pb-16 lg:pb-24">
+        <div class="grid gap-8 lg:grid-cols-[1fr,0.9fr] lg:items-center">
+          <div class="surface px-6 py-7">
+            <p class="pill bg-primary/10 text-primary">Customer story</p>
+            <p class="mt-3 text-xl font-semibold text-ink">“We rolled out a new warehouse and launched a marketplace in the same quarter. The in-app checklists meant zero ticket backlog.”</p>
+            <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-muted">Ops Director, Multi-store Fashion</p>
+          </div>
+          <div class="surface px-6 py-7">
+            <p class="text-sm font-semibold uppercase tracking-wide text-muted">Proof points</p>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-border/70 bg-white/80 px-4 py-4">
+                <p class="text-3xl font-semibold text-ink">-38%</p>
+                <p class="text-sm text-muted">Fewer inventory-related tickets after adoption</p>
+              </div>
+              <div class="rounded-2xl border border-border/70 bg-white/80 px-4 py-4">
+                <p class="text-3xl font-semibold text-ink">+24%</p>
+                <p class="text-sm text-muted">Improvement in first-pick accuracy</p>
+              </div>
+              <div class="rounded-2xl border border-border/70 bg-white/80 px-4 py-4">
+                <p class="text-3xl font-semibold text-ink">2.8x</p>
+                <p class="text-sm text-muted">Faster store activation time</p>
+              </div>
+              <div class="rounded-2xl border border-border/70 bg-white/80 px-4 py-4">
+                <p class="text-3xl font-semibold text-ink">98.9%</p>
+                <p class="text-sm text-muted">Sync accuracy across channels</p>
+              </div>
             </div>
           </div>
         </div>
@@ -359,7 +366,7 @@ const faqs = [
       <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p class="font-display text-xl font-semibold text-ink">Magazatakip</p>
-          <p class="text-sm text-muted">Unified inventory and purchasing for modern retail.</p>
+          <p class="text-sm text-muted">Product-led inventory adoption for retail and ecommerce.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <a class="btn btn-ghost" href="mailto:hello@magazatakip.com">hello@magazatakip.com</a>
@@ -369,14 +376,3 @@ const faqs = [
     </footer>
   </div>
 </Layout>
-
-<script>
-  const nav = document.getElementById("navWrap");
-  const handleScroll = () => {
-    if (!nav) return;
-    const scrolled = window.scrollY > 40;
-    nav.classList.toggle("nav-boxed", scrolled);
-  };
-  handleScroll();
-  window.addEventListener("scroll", handleScroll, { passive: true });
-</script>

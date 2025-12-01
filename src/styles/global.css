@@ -2,13 +2,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1e4dd8;
-  --color-ink: #0f172a;
-  --color-muted: #4b5563;
+  --color-primary: #7c3aed;
+  --color-ink: #0f1024;
+  --color-muted: #5b6475;
   --color-border: #e5e7eb;
   --color-surface: #ffffff;
-  --color-surface-soft: #f6f8ff;
-  --color-accent: #f97316;
+  --color-surface-soft: #faf5ff;
+  --color-accent: #f43f5e;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
@@ -20,26 +20,26 @@
 
 :root {
   color-scheme: light;
-  background: #f7f9ff;
+  background: #fdf9ff;
 }
 
 body {
   font-family: var(--font-sans);
-  background: radial-gradient(180% 120% at 20% 20%, #e8edff 0%, #f7f9ff 45%, #ffffff 75%);
+  background: radial-gradient(130% 90% at 15% 20%, rgba(124, 58, 237, 0.18) 0%, rgba(249, 63, 111, 0.12) 32%, #ffffff 70%);
 }
 
 .bg-grid {
-  background-image: radial-gradient(circle at 1px 1px, rgba(26, 38, 72, 0.08) 1.5px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.08) 1.5px, transparent 0);
   background-size: 26px 26px;
 }
 
 .glow-primary {
-  background: radial-gradient(circle, rgba(30, 77, 216, 0.22), transparent 50%);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.22), transparent 50%);
   filter: blur(24px);
 }
 
 .glow-accent {
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.14), transparent 52%);
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.18), transparent 52%);
   filter: blur(26px);
 }
 
