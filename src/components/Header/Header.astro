@@ -1,0 +1,42 @@
+---
+import "./header.css";
+
+const links = [
+  { href: "#features", label: "Product" },
+  { href: "#previews", label: "Workflows" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header id="topbar" class="topbar">
+  <div class="shell">
+    <div class="brand">
+      <div class="brand-mark">MZ</div>
+      <div>
+        <p class="brand-title">Magazatakip</p>
+        <p class="brand-sub">Inventory OS</p>
+      </div>
+    </div>
+    <nav id="navWrap" class="nav-shell">
+      {links.map((link) => (
+        <a class="nav-link" href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+    <div class="actions">
+      <button class="btn btn-ghost">View live preview</button>
+      <button class="btn btn-primary">Book a demo</button>
+    </div>
+    <button class="btn btn-primary actions-mobile">Book a demo</button>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById("navWrap");
+  const onScroll = () => {
+    if (!nav) return;
+    nav.classList.toggle("nav-boxed", window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>

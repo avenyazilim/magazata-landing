@@ -1,0 +1,30 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E4DD8" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#1E4DD8" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0C1530" stop-opacity="0.95" />
+    </linearGradient>
+    <radialGradient id="halo" cx="0.7" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#8BB2FF" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#8BB2FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grad)" />
+  <rect width="1200" height="630" fill="url(#halo)" />
+  <rect x="80" y="120" width="1040" height="390" rx="28" fill="#0F172A" opacity="0.4" />
+  <rect x="100" y="140" width="1000" height="350" rx="24" fill="#ffffff" fill-opacity="0.06" stroke="#5B7FE6" stroke-opacity="0.35" />
+  <rect x="126" y="188" width="300" height="50" rx="14" fill="#1E4DD8" fill-opacity="0.9" />
+  <rect x="126" y="256" width="180" height="22" rx="11" fill="#ffffff" fill-opacity="0.12" />
+  <rect x="126" y="294" width="220" height="22" rx="11" fill="#ffffff" fill-opacity="0.12" />
+  <rect x="126" y="332" width="180" height="22" rx="11" fill="#ffffff" fill-opacity="0.12" />
+  <rect x="460" y="196" width="600" height="240" rx="18" fill="#0B1220" fill-opacity="0.65" stroke="#4C6AD8" stroke-opacity="0.35" />
+  <rect x="490" y="228" width="540" height="22" rx="11" fill="#ffffff" fill-opacity="0.2" />
+  <rect x="490" y="268" width="320" height="18" rx="9" fill="#1E4DD8" fill-opacity="0.9" />
+  <rect x="490" y="304" width="220" height="18" rx="9" fill="#60A5FA" fill-opacity="0.9" />
+  <rect x="490" y="340" width="280" height="18" rx="9" fill="#ffffff" fill-opacity="0.14" />
+  <text x="126" y="170" fill="#FFFFFF" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="28" font-weight="700">Magazatakip</text>
+  <text x="126" y="220" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="18" font-weight="600" fill-opacity="0.92">Unified inventory tracking for retail and ecommerce</text>
+  <text x="490" y="258" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="16" font-weight="600" fill-opacity="0.8">Realtime inventory • Purchasing • Alerts</text>
+  <text x="490" y="394" fill="#A5B4FC" font-family="'Inter', sans-serif" font-size="14" font-weight="600">Static Astro build • Tailwind • WHM ready</text>
+</svg>

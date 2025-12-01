@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+}
+
+const site = "https://magazatakip.com";
+const {
+  title = "Magazatakip | Unified inventory tracking for retail and ecommerce",
+  description = "Keep every SKU in sync across stores, warehouses, and online channels with realtime alerts and purchase order automation.",
+  ogImage = "/og-image.svg",
+  canonical = site,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="bg-surface-soft text-ink">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body class="min-h-screen bg-surface-soft text-ink antialiased">
+    <div class="pointer-events-none fixed inset-0 -z-10 bg-grid opacity-60"></div>
+    <slot />
+  </body>
+</html>

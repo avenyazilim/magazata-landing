@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1e4dd8;
+  --color-ink: #0f172a;
+  --color-muted: #4b5563;
+  --color-border: #e5e7eb;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f6f8ff;
+  --color-accent: #f97316;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 22px 70px -38px rgba(10, 34, 94, 0.45);
+  --shadow-strong: 0 26px 80px -38px rgba(15, 64, 160, 0.45);
+  --radius-3xl: 1.75rem;
+}
+
+:root {
+  color-scheme: light;
+  background: #f7f9ff;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(180% 120% at 20% 20%, #e8edff 0%, #f7f9ff 45%, #ffffff 75%);
+}
+
+.bg-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(26, 38, 72, 0.08) 1.5px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.glow-primary {
+  background: radial-gradient(circle, rgba(30, 77, 216, 0.22), transparent 50%);
+  filter: blur(24px);
+}
+
+.glow-accent {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.14), transparent 52%);
+  filter: blur(26px);
+}
+
+.card-bleed {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-bleed::after {
+  content: "";
+  position: absolute;
+  inset: -50% -40% auto auto;
+  height: 260px;
+  width: 260px;
+  background: radial-gradient(circle at 30% 30%, rgba(30, 77, 216, 0.12), transparent 55%);
+  pointer-events: none;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full font-semibold transition duration-200;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white px-5 py-2.5 shadow-[var(--shadow-soft)] shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-primary;
+  }
+
+  .btn-ghost {
+    @apply bg-white/80 text-ink px-5 py-2.5 border border-border/80 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-primary;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-border/70 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+
+  .surface {
+    @apply rounded-[var(--radius-3xl)] border border-border/80 bg-white/80 shadow-[var(--shadow-soft)] backdrop-blur-sm;
+  }
+}
