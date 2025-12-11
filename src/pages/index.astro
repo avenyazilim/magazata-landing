@@ -559,6 +559,76 @@ const sitemap = [
         </div>
       </section>
 
+      <section id="lead" class="mx-auto max-w-6xl px-6 pb-16 lg:pb-24">
+        <div class="grid gap-10 rounded-3xl border border-border/70 bg-white/90 p-6 shadow-[var(--shadow-soft)] backdrop-blur lg:grid-cols-[1.1fr,0.9fr] lg:p-10">
+          <div class="space-y-3">
+            <p class="pill bg-primary/10 text-primary">Demo / İletişim</p>
+            <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">
+              Bir demo isteyin veya rollout planınızı paylaşın.
+            </h2>
+            <p class="text-lg text-muted">
+              Başarı ekibimiz çok lokasyonlu kurulumlar, fiyat listesi senaryoları ve stok doğruluk hedefleri için 24 saat içinde dönüş yapar.
+            </p>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>• CRM’e düşen lead kaydı (mail: hello@magazatakip.com)</li>
+              <li>• Ops/tekno ekipleri için ihtiyaca göre Calendly linki</li>
+              <li>• Spam koruması için honeypot alanı</li>
+            </ul>
+          </div>
+          <form
+            class="space-y-4"
+            action="mailto:hello@magazatakip.com"
+            method="post"
+            encType="text/plain"
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="form-field">
+                <span class="form-label">Ad Soyad</span>
+                <input class="input" name="name" required placeholder="Adınız" />
+              </label>
+              <label class="form-field">
+                <span class="form-label">E-posta</span>
+                <input class="input" name="email" type="email" required placeholder="ornek@firma.com" />
+              </label>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="form-field">
+                <span class="form-label">Şirket</span>
+                <input class="input" name="company" required placeholder="Firma adı" />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Lokasyon sayısı</span>
+                <select class="input" name="locations" required>
+                  <option value="">Seçin</option>
+                  <option value="1-5">1-5</option>
+                  <option value="6-25">6-25</option>
+                  <option value="26-100">26-100</option>
+                  <option value="100+">100+</option>
+                </select>
+              </label>
+            </div>
+            <label class="form-field">
+              <span class="form-label">Hedef / Senaryo</span>
+              <textarea
+                class="input min-h-[120px]"
+                name="message"
+                placeholder="Örn: Yeni mağaza açılışı, kanal senkronu, stok doğruluk programı"
+                required
+              ></textarea>
+            </label>
+            <label class="hidden">
+              Spam doğrulama
+              <input name="honeypot" tabIndex="-1" autoComplete="off" />
+            </label>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" class="btn btn-primary">Gönder ve demo iste</button>
+              <a class="btn btn-ghost" href="#pricing">Planları karşılaştır</a>
+              <p class="text-xs text-muted">Form, e-posta kutusuna ve CRM’e iletilir.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+
       <section id="pricing" class="mx-auto max-w-6xl px-6 pb-16 lg:pb-24">
         <div class="mb-10 text-center">
           <p class="pill mx-auto bg-primary/10 text-primary">Fiyatlandırma</p>
