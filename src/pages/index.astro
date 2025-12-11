@@ -105,6 +105,30 @@ const sitemap = [
   },
 ];
 
+const analyticsEndpoint = import.meta.env.PUBLIC_ANALYTICS_ENDPOINT || "";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Magazatakip",
+  url: "https://magazatakip.com",
+  sameAs: ["https://www.linkedin.com/company/magazatakip"],
+  logo: "https://magazatakip.com/logo.png",
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "hello@magazatakip.com",
+    contactType: "sales",
+    availableLanguage: ["tr", "en"],
+  },
+  department: [
+    {
+      "@type": "Department",
+      name: "Product-led Inventory",
+      url: "https://magazatakip.com",
+    },
+  ],
+};
+
 const featureSections = [
   {
     badge: "Multi-tenant",
@@ -215,6 +239,44 @@ const sitemap = [
   title="Magazatakip | Guide every store to perfect inventory"
   description="Product-led inventory adoption: guide teams through receiving, sync, and replenishment with in-app journeys, alerts, and analytics."
 >
+  <script type="application/ld+json" is:inline>
+    {JSON.stringify(structuredData)}
+  </script>
+  <script is:inline>
+    const endpoint = "{analyticsEndpoint}";
+    window.magazataq = window.magazataq || [];
+    window.trackEvent = (payload) => {
+      const evt = { ts: Date.now(), ...payload };
+      window.magazataq.push(evt);
+      if (!endpoint) return;
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(endpoint, JSON.stringify(evt));
+        } else {
+          fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(evt),
+            keepalive: true,
+          });
+        }
+      } catch (e) {
+        console.warn("Analytics queue fallback", e);
+      }
+    };
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-track]");
+      if (!target) return;
+      const name = target.getAttribute("data-track");
+      const meta = target.getAttribute("data-track-meta");
+      window.trackEvent({
+        event: "cta_click",
+        name,
+        meta: meta ? JSON.parse(meta) : {},
+        path: window.location.pathname,
+      });
+    });
+  </script>
   <div id="top" class="relative overflow-hidden">
     <Header />
     <div class="pointer-events-none absolute inset-0 -z-10">
@@ -240,13 +302,15 @@ const sitemap = [
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-              <a class="btn btn-primary" href="#contact">
+              <a class="btn btn-primary" href="#contact" data-track="cta.hero.demo">
                 See it live
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
               </a>
-              <a class="btn btn-ghost" href="#pricing">Download rollout plan</a>
+              <a class="btn btn-ghost" href="#pricing" data-track="cta.hero.rollout">
+                Download rollout plan
+              </a>
               <div class="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-muted shadow-inner shadow-primary/5">
                 <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
                 Realtime sync: healthy
@@ -390,7 +454,7 @@ const sitemap = [
               Launch guided flows, checklists, and announcements inside Magazatakip so teams adopt faster and stay consistent.
             </p>
           </div>
-          <a class="btn btn-ghost" href="#contact">
+          <a class="btn btn-ghost" href="#contact" data-track="cta.product.expert">
             Talk to an expert
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-6-6 6 6-6 6" />
@@ -621,8 +685,12 @@ const sitemap = [
               <input name="honeypot" tabIndex="-1" autoComplete="off" />
             </label>
             <div class="flex flex-wrap items-center gap-3">
-              <button type="submit" class="btn btn-primary">Gönder ve demo iste</button>
-              <a class="btn btn-ghost" href="#pricing">Planları karşılaştır</a>
+              <button type="submit" class="btn btn-primary" data-track="cta.lead.submit">
+                Gönder ve demo iste
+              </button>
+              <a class="btn btn-ghost" href="#pricing" data-track="cta.lead.pricing">
+                Planları karşılaştır
+              </a>
               <p class="text-xs text-muted">Form, e-posta kutusuna ve CRM’e iletilir.</p>
             </div>
           </form>
@@ -684,6 +752,8 @@ const sitemap = [
               <a
                 class={`btn mt-6 w-full ${plan.popular ? "btn-primary" : "btn-ghost"}`}
                 href="#contact"
+                data-track="cta.pricing"
+                data-track-meta={JSON.stringify({ plan: plan.name })}
               >
                 {plan.cta}
               </a>
