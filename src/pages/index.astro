@@ -105,6 +105,49 @@ const sitemap = [
   },
 ];
 
+const featureSections = [
+  {
+    badge: "Multi-tenant",
+    title: "Çok kiracılı mimari, tek bakışta kontrol",
+    copy: "Her işletme için izole veritabanı, merkezi üyelik ve rol yönetimi. Kiracılar arası veri sızıntısı olmadan performanslı raporlar.",
+    bullets: [
+      "• Tenant başına izole DB ve şirket kodu",
+      "• Üyelik/rol eşleşmesi ve erişim kontrolü",
+      "• Ortak login ile hızlı geçiş",
+    ],
+  },
+  {
+    badge: "Katalog",
+    title: "Ürün, kategori, marka ve medya için tek kaynak",
+    copy: "SKU, barkod, kategori/marka ilişkileri ve görsel yüklemeleriyle mağaza ve kanal senkronu sağlam kalır.",
+    bullets: [
+      "• SKU/barcode doğrulama ve hiyerarşiler",
+      "• Görsel yükleme + varyant yönetimi",
+      "• Filtrelenebilir listeler ve URL kalıcılığı",
+    ],
+  },
+  {
+    badge: "Fiyatlandırma",
+    title: "Fiyat listeleri, para birimi ve etkin fiyat hesaplama",
+    copy: "Çoklu para birimi, tarih aralıkları ve indirim kurallarıyla liste bazlı fiyatlar; etkin fiyat API’si ile gerçek zamanlı.",
+    bullets: [
+      "• Liste bazında para birimi zorlaması",
+      "• Çakışma önleme ve tarih aralığı kontrolleri",
+      "• Etkin fiyat uç noktası ve önizleme",
+    ],
+  },
+  {
+    badge: "Sipariş / Stok",
+    title: "Sipariş akışı ve envanter doğruluğu birlikte",
+    copy: "Stok hareketleri, uyarılar ve teslim alma rehberleriyle sipariş hatalarını azaltır; ops ekipleri için rol bazlı paneller.",
+    bullets: [
+      "• Stok uyarıları ve checklist’lerle hata azaltma",
+      "• Ops/mağaza için farklı panolar",
+      "• Güncel stok + sipariş durumu API’leri",
+    ],
+  },
+];
+
 const sitemap = [
   {
     title: "Ana sayfa",
@@ -328,6 +371,45 @@ const sitemap = [
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="features" class="relative mx-auto max-w-6xl px-6 pb-16 lg:pb-24">
+        <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-primary/8 via-transparent to-rose-200/10 blur-3xl" />
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="pill bg-primary/10 text-primary">Capabilities</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">Çok kiracılı envanter, katalog ve fiyat deneyimi.</h2>
+            <p class="mt-2 max-w-3xl text-lg text-muted">Stok, fiyat ve sipariş süreçleri rollere göre ayrılır; çok lokasyonlu ekipler aynı anda, güvenle çalışır.</p>
+          </div>
+          <a class="btn btn-primary" href="#pricing">Planları incele</a>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-2">
+          {featureSections.map((item) => (
+            <div class="feature-card surface relative overflow-hidden px-6 py-6 shadow-[var(--shadow-soft)]">
+              <div class="absolute -right-8 top-4 h-28 w-28 rounded-full bg-primary/8 blur-2xl" />
+              <div class="flex items-center gap-2">
+                <span class="pill bg-primary/10 text-primary">{item.badge}</span>
+                <span class="text-xs font-semibold uppercase tracking-wide text-muted">Magazatakip</span>
+              </div>
+              <h3 class="mt-3 font-display text-xl font-semibold text-ink">{item.title}</h3>
+              <p class="mt-2 text-base text-muted">{item.copy}</p>
+              <div class="mt-4 grid gap-3 rounded-2xl border border-border/70 bg-white/70 p-4 backdrop-blur-sm sm:grid-cols-[1.1fr,0.9fr]">
+                <div class="space-y-2 text-sm text-muted">
+                  {item.bullets.map((bullet) => (
+                    <p>{bullet}</p>
+                  ))}
+                </div>
+                <div class="relative hidden min-h-[140px] rounded-xl bg-gradient-to-br from-primary/10 via-white to-transparent shadow-inner shadow-primary/10 sm:block">
+                  <div class="absolute left-4 top-4 h-2 w-16 rounded-full bg-primary/40" />
+                  <div class="absolute left-4 top-8 h-3 w-28 rounded-full bg-primary/70" />
+                  <div class="absolute left-4 top-14 h-2 w-24 rounded-full bg-emerald-300/70" />
+                  <div class="absolute left-4 top-20 h-24 w-40 rounded-xl border border-dashed border-primary/30 bg-white/70 shadow-[var(--shadow-xs)]" />
+                  <div class="absolute right-4 top-10 h-16 w-16 rounded-full bg-primary/10 blur-md" />
+                </div>
               </div>
             </div>
           ))}
