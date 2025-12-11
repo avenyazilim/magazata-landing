@@ -148,6 +148,45 @@ const featureSections = [
   },
 ];
 
+const pricingPlans = [
+  {
+    name: "Starter",
+    price: "₺2.990",
+    cadence: "/ay",
+    badge: "Başlangıç",
+    description: "Tek mağaza veya küçük depo ekipleri için temel rehberlik.",
+    cta: "Başla",
+    popular: false,
+  },
+  {
+    name: "Growth",
+    price: "₺6.900",
+    cadence: "/ay",
+    badge: "Popüler",
+    description: "Çok lokasyonlu rollout, uyarılar ve rol bazlı panolar.",
+    cta: "Demo planla",
+    popular: true,
+  },
+  {
+    name: "Enterprise",
+    price: "Teklif iste",
+    cadence: "",
+    badge: "Kurumsal",
+    description: "SLA, entegrasyonlar ve özel başarı yönetimi.",
+    cta: "Teklif al",
+    popular: false,
+  },
+];
+
+const pricingFeatures = [
+  { label: "Lokasyon limiti", starter: "5", growth: "25", enterprise: "Sınırsız" },
+  { label: "Rol bazlı erişim", starter: true, growth: true, enterprise: true },
+  { label: "Çoklu para birimi & fiyat listesi", starter: false, growth: true, enterprise: true },
+  { label: "Uyarı ve checklist otomasyonu", starter: "Sınırlı", growth: "Geniş", enterprise: "Özel" },
+  { label: "Öncelikli destek", starter: false, growth: true, enterprise: true },
+  { label: "SSO ve audit trail", starter: false, growth: false, enterprise: true },
+];
+
 const sitemap = [
   {
     title: "Ana sayfa",
@@ -521,45 +560,65 @@ const sitemap = [
       </section>
 
       <section id="pricing" class="mx-auto max-w-6xl px-6 pb-16 lg:pb-24">
-        <div class="mb-8 text-center">
+        <div class="mb-10 text-center">
           <p class="pill mx-auto bg-primary/10 text-primary">Fiyatlandırma</p>
           <h2 class="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">Planlarınızı rollout hızına göre seçin.</h2>
           <p class="mt-2 text-lg text-muted">Başlangıçtan çok lokasyonlu işletmelere kadar rol bazlı erişim ve destek içerir.</p>
         </div>
         <div class="grid gap-6 md:grid-cols-3">
-          <div class="surface h-full px-6 py-7 text-left">
-            <p class="text-sm font-semibold uppercase tracking-wide text-muted">Starter</p>
-            <p class="mt-2 text-3xl font-semibold text-ink">₺2.990</p>
-            <p class="text-sm text-muted">Mağaza içi turlar ve kontrol listeleri</p>
-            <ul class="mt-4 space-y-2 text-sm text-muted">
-              <li>• 5 lokasyona kadar</li>
-              <li>• Rol bazlı erişim</li>
-              <li>• Standart destek</li>
-            </ul>
-            <button class="btn btn-ghost mt-6 w-full">Başla</button>
-          </div>
-          <div class="surface h-full border-2 border-primary px-6 py-7 text-left shadow-[var(--shadow-strong)]">
-            <p class="text-sm font-semibold uppercase tracking-wide text-primary">Growth</p>
-            <p class="mt-2 text-3xl font-semibold text-ink">₺6.900</p>
-            <p class="text-sm text-muted">Çok lokasyonlu rollout ve uyarılar</p>
-            <ul class="mt-4 space-y-2 text-sm text-muted">
-              <li>• 25 lokasyona kadar</li>
-              <li>• Olay temelli uyarılar</li>
-              <li>• Öncelikli destek</li>
-            </ul>
-            <button class="btn btn-primary mt-6 w-full">Demo planla</button>
-          </div>
-          <div class="surface h-full px-6 py-7 text-left">
-            <p class="text-sm font-semibold uppercase tracking-wide text-muted">Enterprise</p>
-            <p class="mt-2 text-3xl font-semibold text-ink">Bize ulaşın</p>
-            <p class="text-sm text-muted">SLA, özel entegrasyon ve eğitim</p>
-            <ul class="mt-4 space-y-2 text-sm text-muted">
-              <li>• Sınırsız lokasyon</li>
-              <li>• SSO, denetim ve ileri analitik</li>
-              <li>• Özel başarı yöneticisi</li>
-            </ul>
-            <button class="btn btn-ghost mt-6 w-full">Teklif al</button>
-          </div>
+          {pricingPlans.map((plan) => (
+            <div
+              class={`surface h-full px-6 py-7 text-left ${
+                plan.popular ? "border-2 border-primary shadow-[var(--shadow-strong)]" : ""
+              }`}
+            >
+              <div class="flex items-center justify-between">
+                <p class={`text-sm font-semibold uppercase tracking-wide ${plan.popular ? "text-primary" : "text-muted"}`}>
+                  {plan.name}
+                </p>
+                <span class={`pill ${plan.popular ? "bg-primary/10 text-primary" : "bg-ink/5 text-ink"}`}>{plan.badge}</span>
+              </div>
+              <p class="mt-3 text-3xl font-semibold text-ink">
+                {plan.price}
+                <span class="text-base font-semibold text-muted">{plan.cadence}</span>
+              </p>
+              <p class="text-sm text-muted">{plan.description}</p>
+              <ul class="mt-4 space-y-2 text-sm text-muted">
+                {pricingFeatures.map((feature) => {
+                  const value =
+                    plan.name === "Starter"
+                      ? feature.starter
+                      : plan.name === "Growth"
+                        ? feature.growth
+                        : feature.enterprise;
+                  const isBool = typeof value === "boolean";
+                  return (
+                    <li class="flex items-center gap-2">
+                      <span
+                        class={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-semibold ${
+                          value === true
+                            ? "bg-emerald-100 text-emerald-700"
+                            : value === false
+                              ? "bg-rose-100 text-rose-600"
+                              : "bg-primary/10 text-primary"
+                        }`}
+                      >
+                        {isBool ? (value ? "✓" : "–") : "•"}
+                      </span>
+                      <span class="text-sm text-ink">{feature.label}</span>
+                      {!isBool && <span class="ml-auto text-sm text-muted">{value}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+              <a
+                class={`btn mt-6 w-full ${plan.popular ? "btn-primary" : "btn-ghost"}`}
+                href="#contact"
+              >
+                {plan.cta}
+              </a>
+            </div>
+          ))}
         </div>
       </section>
 
